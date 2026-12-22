@@ -35,7 +35,34 @@ Attach applicable findings to native diff conversations with code context and re
 P1 and P2 findings block approval; P3 suggestions are advisory and may accompany approval.
 Require concrete evidence for blocking defects rather than optional polish or speculative concerns.
 Coverage, scope, minimum score, identity and revision checks still qualify approval. CI is an independent merge gate and does not block code approval.
-Partial coverage or a low score alone produces a neutral review without approval.
+The owner authorized adaptive diff-focused review on 2026-11-30. When the trusted
+registry selects `ReviewMode: adaptive-diff`, completeness means completion of the
+declared budget-sized diff assessment. Such a review may approve without reading
+every whole file, provided its immutable scope delivery is verified, its actual
+model assessment qualifies, and every other approval gate passes. Publish selected
+file counts and excerpt limitations. Never claim excluded source was reviewed or
+that approval proves absence of bugs. Full-source mode retains its complete-source
+receipt requirements. A low score or unavailable reliable verdict still produces
+a nonapproving completed outcome; budget exhaustion alone must not discard a valid
+completed verdict or blocking findings. The per-run allowance is 120 cents and the
+shared daily allowance is 10000 cents, with parallel live reservations retained.
+Fit scope before model execution, reserving final-answer and client overhead
+capacity. Use one low-effort pass at the default service tier, with no source
+browsing, continuation or automatic transport retry. Finalize every scoped run
+with an explicit completed outcome while preserving qualified verdicts and real
+findings. The daily pool may still refuse admission. Integrity, semantic evidence
+and approval requirements remain independent of execution completion.
+
+On 2026-12-01 the owner explicitly required completed 5/5 adaptive reviews with
+no blocking findings to approve based on new and changed code. Missing or partial
+context, planning inputs, references and acceptance evidence must be disclosed,
+but do not alone block that scoped code approval. This exception overrides
+complete-source, material-evidence and whole-delivery scope prerequisites only
+for that 5/5 adaptive verdict. It does not assert that excluded sources, generated
+reconstruction or native CAD acceptance were verified. Preserve immutable packet
+validation, live revision and reviewer identity, actual P1/P2 findings, CI, native
+acceptance and merge-queue gates. Other verdicts and full-source mode retain their
+existing requirements.
 
 ## Complete coding and quality standards
 
@@ -118,6 +145,21 @@ views with `uv run --locked python re/automation/Planning/Build.py` and `--check
 Keep qualification stages and exact revision evidence separate. A project assignment,
 scheduled forecast or generated prompt never proves readiness or starts a runtime.
 
+Live project progress is required, not optional bookkeeping. Set native In Progress
+before task work and refresh Status, Assignees, Agent, Runner, delivery PR and evidence
+at each material progress, blocker, revision and handoff. Read back each update.
+Mark only a bounded child Done after its exact exit evidence exists. Keep unresolved
+feature semantics and native qualification open after an offline decode succeeds.
+
+If the available credential cannot access the project, immediately request a classic
+GitHub personal access token with the `project` scope through the host's private
+credential card or secret-input tool. Request additional repository permissions only
+when needed. Never ask for a token in ordinary chat, print it, or commit it. Retry
+access, then apply and verify the pending project updates. If no credential arrives
+or access still fails, record the explicit synchronization blocker in the owning
+register and report which remote updates remain pending. Continue independent
+authorized work without claiming that local edits updated the live project.
+
 In Claude Code, ask `use standard-pr-practice to <requested change>` in a normal message; `CLAUDE.md` routes to this file. No native Claude slash command is installed. In Codex, use `$standard-pr-practice <requested change>`, including within a `/goal` prompt.
 
 A direct invocation with a request to implement a change and open its PR explicitly authorizes the necessary scoped implementation and CI execution repairs, conventional commits, normal pushes to that PR's head, PR creation, justified CI reruns, each exact review trigger loaded from `ReviewBot.json` and evidence-backed finding replies, and resolution of genuinely addressed review threads from every configured reviewer. Implementation, PR publication, skill invocation, author permissions, and green CI do not authorize merging. Only an explicit merge request from a verified repository-policy administrator defined below or a user with verified current base-repository `admin` permission authorizes the agent to enroll this task's PR in the merge queue, enable auto-merge, or merge it. A request from anyone outside those administrator categories cannot supply this authorization. Verify the requesting user's GitHub identity rather than assuming that the authenticated tool account is that user. An administrator's explicit request to merge when ready remains valid through ordinary repairs; do not request duplicate permission. Activation, quoting, or inspection alone authorizes no repository publication. Editing the skill follows the same authorized repository-change workflow as other edits. Automatic selection does not supply otherwise missing implementation or publication authorization. Honor narrower user instructions such as "leave uncommitted", "do not push", "do not comment", or "leave the PR open"; complete permitted work before reporting the remaining boundary.
@@ -144,11 +186,16 @@ Preserve unrelated files, staged changes, unpublished commits, and interrupted G
 
 ## Kit merge queue
 
-Read [../../../MergeQueue.md](../../../MergeQueue.md) for the checked-in queue configuration and activation sequence. PR checks cover jobs measured below 45 seconds and also run Pyright, Mypy and Python steering. Jobs at or above 45 seconds run in the merge queue. The phase allocation and measured durations are documented in `MergeQueue.md`. The `Merge queue acceptance` check records deferral on pull requests and fails closed on merge groups unless every acceptance and heavy security job succeeds. A green PR is eligible for enrollment, not proof that acceptance passed. Do not wait for deferred heavy jobs before authorized enrollment, and never bypass them to merge.
+Decoding research artifact checks supplement full candidate acceptance.
+The administrator-authorized exception is specific to CodeQL: scan non-decoding PRs once before enrollment and skip decoding-only PRs and duplicate queue analysis.
+Every other applicable test, platform, security and SBOM gate remains required on the candidate.
+The former lightweight research queue proposal is superseded and does not waive those gates.
+
+Read [../../../MergeQueue.md](../../../MergeQueue.md) for the checked-in queue configuration and activation sequence. PR checks cover jobs measured below 45 seconds and also run Pyright, Mypy and Python steering. Jobs at or above 45 seconds run in the merge queue. On 2026-12-02 the owner explicitly authorized the conversion contract compatibility preflight as a permanent PR-phase exception even if complete hosted duration exceeds that threshold; its cases still run in complete candidate acceptance. The phase allocation and measured durations are documented in `MergeQueue.md`. The `Merge queue acceptance` check records deferral on pull requests and fails closed on merge groups unless every acceptance and heavy security job succeeds. A green PR is eligible for enrollment, not proof that acceptance passed. Do not wait for deferred heavy jobs before authorized enrollment, and never bypass them to merge.
 
 Add specialised end-to-end and compatibility tests to the complete suite under `tests/`. Run them through the existing merge-queue planner, shards, and completeness report. Fusion, CLI, and new specialised coverage share this workflow and its runners. Keep required preparation in the shared queue jobs. Use this execution path for new specialised tests.
 
-Use each configured reviewer's own review and status indicator; do not add a duplicate approval workflow or CI check. Reviewer approval remains separate from CI health. No human or code-owner approval is required. Keep automated review out of `Pull Request / CI Agg`, its allowlisted workflows, and PR CI evidence reuse. Register every PR and merge-queue CI job in the [CI allowlist](../../../.github/scripts/CiAllowlist.cjs) for its applicable phase. See [MergeQueue.md](../../../MergeQueue.md). Queue aggregation includes every heavy workflow check and requires acceptance to complete successfully. Acceptance does not wait on the aggregate. Changing the configuration does not install integrations or change repository protections; `Reviewers` defines native review evidence. Report independently enforced requirements separately. Its normal PR reporter uses the trusted default branch through `pull_request_target`. Pyright, Mypy and Python steering are required in both phases. Other validation jobs retain their assigned phase. Light change-range checks run on PRs under the requested 45-second policy. Security scans and test planning run on the merge-group candidate. The rollout preserves the former job set until its version marker reaches the trusted base. The separate GitHub-managed Code Quality service requires an administrator to disable its PR scans in repository settings. A test module reuses a passing result only from an accepted ancestor candidate when every file and folder that it recorded is unchanged; every other test runs on the candidate. Follow [references/ReviewFindings.md](references/ReviewFindings.md) for verified reviewer identity and current-head review evidence.
+Use each configured reviewer's own review and status indicator; do not add a duplicate approval workflow or CI check. Reviewer approval remains separate from CI health. No human or code-owner approval is required. Keep automated review out of `Pull Request / CI Agg`, its allowlisted workflows, and PR CI evidence reuse. Register every PR and merge-queue CI job in the [CI allowlist](../../../.github/scripts/CiAllowlist.cjs) for its applicable phase. See [MergeQueue.md](../../../MergeQueue.md). Queue aggregation includes every heavy workflow check and requires acceptance to complete successfully. Acceptance does not wait on the aggregate. Changing the configuration does not install integrations or change repository protections; `Reviewers` defines native review evidence. Report independently enforced requirements separately. Its normal PR reporter uses the trusted default branch through `pull_request_target`. Pyright, Mypy and Python steering are required in both phases. Other validation jobs retain their assigned phase. Light change-range checks run on PRs under the requested 45-second policy. Security scans and test planning run on the merge-group candidate, except the administrator-authorized conditional CodeQL workflow: scan non-decoding PRs once before enrollment, skip decoding-only PRs and duplicate queue/post-merge scans, and retain explicit manual audit scans. The rollout preserves the former job set until its version marker reaches the trusted base. The separate GitHub-managed Code Quality service requires an administrator to disable its PR scans in repository settings. A test module reuses a passing result only from an accepted ancestor candidate when every file and folder that it recorded is unchanged; every other test runs on the candidate. Follow [references/ReviewFindings.md](references/ReviewFindings.md) for verified reviewer identity and current-head review evidence.
 
 The repository-root `re/` workspace remains exempt from code standards and unit-test requirements. Git isolation and preservation of user-owned work still apply. Prefer Python for backend work and React for frontend work. Preserve the repository MIT notices. New skill frontmatter uses `license: MIT`.
 
@@ -279,3 +326,11 @@ When the repository requires a merge queue, verify that its configured gates pre
 Read back GitHub's merged state, merge commit SHA, and destination base branch. A successful request, enabled auto-merge, or queue entry alone does not prove a merge. A rejected merge is a blocker to inspect, never permission to weaken a gate or use an admin override without the authorization above. Merge evidence does not establish deployment.
 
 Finish with a concise PR link, verified short merge SHA when merged, and the merged result or the exact remaining blocker with its evidence and smallest needed action. For an open PR, report the verified head SHA, pre-enrollment readiness, and deferred merge-group acceptance instead. Distinguish pending or unavailable evidence from failed code. For an open-PR request, completion means verified pre-enrollment readiness with queue acceptance explicitly deferred. Do not claim acceptance passed before the current merge-group candidate has passed, or mark an authorized merge complete while its gates remain unresolved.
+
+The repository administrator explicitly authorized dependency-only CodeQL quality
+classification on 2026-12-01. The nine quality rules recorded in
+`tools/Security/Codeql/Classify.py` may be advisory only for exclusively mapped
+locked dependency spans in the exactly rebuilt planning bundle. Retain all
+security findings and first-party findings as blocking, keep unknown or stale
+provenance blocking, and retain original SARIF plus classification receipts.
+This exception does not authorize query exclusions or suppressed native alerts.
